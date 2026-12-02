@@ -2,10 +2,15 @@
 title: Observation-Driven LLM Assessment of Embedded Systems
 description: We studied whether live hardware feedback helps an LLM assess an ESP32.
 date: 2026-12-02
+tags:
+  - Embedded systems
+  - LLMs
+  - Security research
 draft: false
+lead: Does better hardware feedback help an LLM assess an embedded device?
+cover: ../../assets/esc-observation-hardware.webp
+coverAlt: The study’s webcam, logic analyzer, and USB Wi-Fi adapter on a workbench.
 ---
-
-Does better hardware feedback help an LLM assess an embedded device?
 
 My team and I looked at that question on an ESP32 smart-home gateway for the CSAW Embedded Security Challenge. We started with the physical board. We added a camera to read the device’s display and a logic analyzer to capture I2C traffic. That gave the model live feedback from the device during its assessment.
 

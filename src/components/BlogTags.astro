@@ -1,0 +1,18 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tags" aria-label="Topics" role="list">
+    {tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+)}
+
+<style>
+  .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .tags li { padding: 0.2rem 0.55rem; color: var(--ink-2); font-size: 0.875rem; border: 1px solid var(--rule-2); border-radius: 4px; }
+</style>

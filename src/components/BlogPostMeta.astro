@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { date, lead } = post.data;
+const published = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const prose = [lead, post.body].join(' ')
+  .replace(/```[\s\S]*?```/g, ' ')
+  .replace(/!?\[([^\]]*)\]\([^)]+\)/g, '$1');
+const words = prose.match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+const minutes = Math.max(1, Math.ceil(words / 200));
+---
+
+<div class="post-meta">
+  <time datetime={date.toISOString().slice(0, 10)}>{published}</time>
+  <span aria-hidden="true">·</span>
+  <span>{minutes} min read</span>
+</div>
+
+<style>
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: var(--ink-2); font-size: 0.875rem; }
+</style>

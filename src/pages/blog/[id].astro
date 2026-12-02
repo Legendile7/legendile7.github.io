@@ -1,29 +1,44 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import BlogPostMeta from '../../components/BlogPostMeta.astro';
+import BlogTags from '../../components/BlogTags.astro';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
+const { cover, coverAlt, description, lead, tags, title } = post.data;
 const { Content } = await render(post);
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
-<Base title={`${post.data.title} by Divesh Gupta`} description={post.data.description}>
+<Base title={`${title} by Divesh Gupta`} description={description}>
   <article class="post">
-    <p class="when">{fmt(post.data.date)}</p>
-    <h1>{post.data.title}</h1>
+    <header class:list={['post-header', { 'with-cover': cover }]}>
+      <div class="post-intro">
+        <BlogPostMeta post={post} />
+        <h1>{title}</h1>
+        {lead && <p class="post-lead">{lead}</p>}
+        <BlogTags tags={tags} />
+      </div>
+      {cover && (
+        <img class="post-cover" src={cover.src} width={cover.width} height={cover.height} alt={coverAlt ?? ''} decoding="async" />
+      )}
+    </header>
     <div class="prose"><Content /></div>
   </article>
 </Base>
 
 <style>
-  .post { max-width: var(--measure); }
-  .when { color: var(--ink-3); font-size: 0.95rem; margin-bottom: 12px; }
-  .post h1 { margin-bottom: 2rem; }
-  .prose :global(h2) { font-size: 1.3rem; color: var(--ink); margin: 2.5rem 0 1rem; }
+  .post-header { padding-bottom: clamp(1.75rem, 4vw, 3.25rem); border-bottom: 1px solid var(--rule); margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+  .post-header.with-cover { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; }
+  .post-intro { max-width: 54rem; }
+  .post h1 { margin: 0.65rem 0 0; font-size: clamp(2rem, 1.25rem + 2.6vw, 3.45rem); text-wrap: balance; }
+  .post-lead { max-width: 42ch; margin-top: 1.25rem; color: var(--ink-2); font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.45rem); line-height: 1.5; }
+  .post-cover { display: block; width: 100%; height: auto; border: 1px solid var(--rule-2); border-radius: 8px; }
+  .prose { max-width: var(--measure); font-size: 1.075rem; line-height: 1.75; }
+  .prose :global(h2) { font-size: 1.4rem; color: var(--ink); margin: 2.5rem 0 1rem; }
   .prose :global(h3) { margin: 2rem 0 0.75rem; }
-  .prose :global(p) { margin: 0 0 1.2em; }
+  .prose :global(p) { max-width: none; margin: 0 0 1.2em; }
   .prose :global(ul), .prose :global(ol) { padding-left: 1.4em; margin: 0 0 1.2em; }
   .prose :global(li) { margin-bottom: 0.4em; }
   .prose :global(pre) { padding: 16px 20px; overflow-x: auto; border: 1px solid var(--rule); background: rgba(0, 0, 0, 0.35); font-size: 0.9rem; line-height: 1.5; margin: 0 0 1.4em; }
@@ -32,4 +47,8 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month:
   .prose :global(img) { max-width: 100%; height: auto; }
   .prose :global(blockquote) { margin: 0 0 1.2em; padding-left: 16px; border-left: 2px solid var(--accent); color: var(--ink-2); }
   .prose :global(hr) { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+  @media (max-width: 760px) {
+    .post-header.with-cover { grid-template-columns: 1fr; }
+    .post-cover { max-width: 36rem; }
+  }
 </style>
