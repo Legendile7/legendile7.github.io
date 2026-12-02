@@ -61,7 +61,7 @@ Divesh Gupta does security research, builds tools, and makes games.
 
 ## Talks
 
-- Signals and Safeguards. International Town and Gown Association (2026).
+- Signals and Safeguards, with Jeremy Daniel. International Town and Gown Association (2026).
 - Bridging Learning and Community Impact. Engaged Scholarship Consortium (2025).
 
 ## Certifications
