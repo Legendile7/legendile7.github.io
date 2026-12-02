@@ -13,6 +13,8 @@ cover: ../../assets/esc-observation-hardware.webp
 coverAlt: The study’s webcam, logic analyzer, and USB Wi-Fi adapter on a workbench.
 ---
 
+[Read the original paper (PDF)](/papers/observation-driven-llm-assessment-of-embedded-systems.pdf)
+
 My team and I looked at that question on an ESP32 smart-home gateway for the CSAW Embedded Security Challenge. We started with the physical board. We added a camera to read the device’s display and a logic analyzer to capture I2C traffic. That gave the model live feedback from the device during its assessment.
 
 ## What we measured
