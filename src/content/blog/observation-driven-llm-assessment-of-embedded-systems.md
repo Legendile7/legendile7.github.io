@@ -2,6 +2,7 @@
 title: Observation-Driven LLM Assessment of Embedded Systems
 description: We studied whether live hardware feedback helps an LLM assess an ESP32.
 date: 2026-12-02
+category: Security
 tags:
   - Embedded systems
   - LLMs

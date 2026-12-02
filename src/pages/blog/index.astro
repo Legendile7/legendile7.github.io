@@ -5,6 +5,7 @@ import BlogPostMeta from '../../components/BlogPostMeta.astro';
 import BlogTags from '../../components/BlogTags.astro';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const categories = [...new Set(posts.flatMap(({ data }) => data.category ? [data.category] : []))].sort((a, b) => a.localeCompare(b));
 const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort((a, b) => a.localeCompare(b));
 const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].sort((a, b) => b - a);
 ---
@@ -18,11 +19,11 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
           <span>Search</span>
           <input id="blog-search" name="q" type="search" placeholder="Title, topic, or keyword" aria-controls="blog-posts" />
         </label>
-        <label for="blog-topic">
-          <span>Topic</span>
-          <select id="blog-topic" name="tag" aria-controls="blog-posts">
-            <option value="">All topics</option>
-            {tags.map((tag) => <option value={tag}>{tag}</option>)}
+        <label for="blog-category">
+          <span>Category</span>
+          <select id="blog-category" name="category" aria-controls="blog-posts">
+            <option value="">All categories</option>
+            {categories.map((category) => <option value={category}>{category}</option>)}
           </select>
         </label>
         <label for="blog-year">
@@ -30,6 +31,13 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
           <select id="blog-year" name="year" aria-controls="blog-posts">
             <option value="">All years</option>
             {years.map((year) => <option value={year}>{year}</option>)}
+          </select>
+        </label>
+        <label class="topic-field" for="blog-topic">
+          <span>Topic tag</span>
+          <select id="blog-topic" name="tag" aria-controls="blog-posts">
+            <option value="">All tags</option>
+            {tags.map((tag) => <option value={tag}>{tag}</option>)}
           </select>
         </label>
         <div class="filter-feedback" hidden>
@@ -42,7 +50,8 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
     <ul class="posts" id="blog-posts">
       {posts.map((post) => (
         <li
-          data-post-search={[post.data.title, post.data.description, post.data.lead, ...post.data.tags, post.body].join(' ')}
+          data-post-search={[post.data.title, post.data.description, post.data.lead, post.data.category, ...post.data.tags, post.body].join(' ')}
+          data-post-category={post.data.category}
           data-post-tags={JSON.stringify(post.data.tags)}
           data-post-year={post.data.date.getUTCFullYear()}
         >
@@ -70,8 +79,10 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
 
   if (form) {
     const search = form.querySelector<HTMLInputElement>('#blog-search')!;
+    const category = form.querySelector<HTMLSelectElement>('#blog-category')!;
     const topic = form.querySelector<HTMLSelectElement>('#blog-topic')!;
     const year = form.querySelector<HTMLSelectElement>('#blog-year')!;
+    const selects = [category, year, topic];
     const feedback = form.querySelector<HTMLElement>('.filter-feedback')!;
     const status = feedback.querySelector<HTMLElement>('[role="status"]')!;
     const clear = feedback.querySelector<HTMLButtonElement>('button')!;
@@ -79,6 +90,7 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
     const posts = [...document.querySelectorAll<HTMLElement>('[data-post-search]')].map((card) => ({
       card,
       text: normalize(card.dataset.postSearch ?? ''),
+      category: card.dataset.postCategory,
       tags: JSON.parse(card.dataset.postTags ?? '[]') as string[],
       year: card.dataset.postYear,
     }));
@@ -90,19 +102,21 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
 
       for (const post of posts) {
         const matches = words.every((word) => post.text.includes(word))
+          && (!category.value || post.category === category.value)
           && (!topic.value || post.tags.includes(topic.value))
           && (!year.value || post.year === year.value);
         post.card.hidden = !matches;
         if (matches) visible++;
       }
 
-      feedback.hidden = !query && !topic.value && !year.value;
+      feedback.hidden = !query && selects.every((filter) => !filter.value);
       status.textContent = visible === 0 ? 'No posts match your filters.' : `${visible} ${visible === 1 ? 'post' : 'posts'}`;
 
       const url = new URL(location.href);
-      for (const [name, value] of [['q', query], ['tag', topic.value], ['year', year.value]]) {
-        if (value) url.searchParams.set(name, value);
-        else url.searchParams.delete(name);
+      for (const field of [search, ...selects]) {
+        const value = field.value.trim();
+        if (value) url.searchParams.set(field.name, value);
+        else url.searchParams.delete(field.name);
       }
       history.replaceState(history.state, '', url);
     };
@@ -110,7 +124,7 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
     const restoreFilters = () => {
       const params = new URLSearchParams(location.search);
       search.value = params.get('q') ?? '';
-      for (const filter of [topic, year]) {
+      for (const filter of selects) {
         const value = params.get(filter.name);
         filter.value = [...filter.options].some((option) => option.value === value) ? value ?? '' : '';
       }
@@ -118,8 +132,7 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
     };
 
     search.addEventListener('input', updateFilters);
-    topic.addEventListener('change', updateFilters);
-    year.addEventListener('change', updateFilters);
+    for (const filter of selects) filter.addEventListener('change', updateFilters);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       updateFilters();
@@ -136,8 +149,8 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
 </script>
 
 <style>
-  .blog-index { max-width: 64rem; margin-top: clamp(1.75rem, 4vw, 3rem); }
-  .blog-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 13rem) minmax(0, 8rem); gap: 0.85rem; margin-bottom: 1.35rem; }
+  .blog-index { margin-top: clamp(1.75rem, 4vw, 3rem); }
+  .blog-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 11rem) minmax(0, 8rem) minmax(0, 13rem); gap: 0.85rem; margin-bottom: 1.35rem; }
   .blog-filters[hidden], .filter-feedback[hidden] { display: none; }
   .blog-filters label { display: grid; gap: 0.35rem; color: var(--ink-2); font-size: 0.875rem; }
   .blog-filters input, .blog-filters select { width: 100%; min-width: 0; min-height: 44px; padding: 0.5rem 0.75rem; color: var(--ink); background: var(--bg-2); border: 1px solid var(--rule-2); border-radius: 5px; font: inherit; font-size: 1rem; }
@@ -164,9 +177,11 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
   .post-card:hover h2, .post-card:focus-visible h2 { color: var(--accent); text-decoration: underline; }
   .post-cover { position: relative; min-height: 15rem; }
   .post-cover img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 680px) {
+  @media (max-width: 760px) {
     .blog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .search-field { grid-column: 1 / -1; }
+    .search-field, .topic-field { grid-column: 1 / -1; }
+  }
+  @media (max-width: 680px) {
     .post-card.with-cover { grid-template-columns: 1fr; }
     .post-cover { min-height: 0; aspect-ratio: 16 / 10; }
   }

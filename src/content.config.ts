@@ -7,11 +7,13 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    category: z.string().trim().min(1).optional(),
     tags: z.array(z.string().trim().min(1)).default([]),
     draft: z.boolean().default(false),
     lead: z.string().optional(),
     cover: image().optional(),
     coverAlt: z.string().optional(),
+    youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
   }),
 });
 
