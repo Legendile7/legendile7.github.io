@@ -16,7 +16,7 @@ video:
   stillAlt: Stacked render times for every frame and for 2× through 5× frame skipping. LBM time falls as optical flow time increases.
 ---
 
-This spring, Ricky Correia, Thai Hinh Nguyen, and I built a video relighting pipeline for our Deep Learning final project with Professor Geng Yuan. We based it on [the Latent Bridge Matching paper by Clément Chadebec and the team at Jasper](https://openaccess.thecvf.com/content/ICCV2025/papers/Chadebec_LBM_Latent_Bridge_Matching_for_Fast_Image-to-Image_Translation_ICCV_2025_paper.pdf). LBM learns a path between images in latent space, so it can relight an image in a single step.
+This spring, Ricky Correia, Thai Hinh Nguyen, and I built a video relighting pipeline for our Deep Learning final project with Professor Geng Yuan. We based it on <a href="https://openaccess.thecvf.com/content/ICCV2025/papers/Chadebec_LBM_Latent_Bridge_Matching_for_Fast_Image-to-Image_Translation_ICCV_2025_paper.pdf" target="_blank" rel="noopener">the Latent Bridge Matching paper by Clément Chadebec and the team at Jasper</a>. LBM learns a path between images in latent space, so it can relight an image in a single step.
 
 We extracted the frames with OpenCV, segmented the subject, and used that mask to place them on a new background. Then we ran LBM to match the lighting and stitched the frames back into a video.
 
@@ -26,4 +26,4 @@ Even a single inference per frame adds up at 30 fps. We tried relighting just th
 
 Processing every frame took 350 seconds. At a 5× skip we got that down to 237 seconds, but the warping introduced heavy visual artifacts. A 2× skip was our sweet spot. The render took 279 seconds and the intermediate frames still looked right.
 
-[Original LinkedIn post](https://www.linkedin.com/posts/divesh2027_computervision-deeplearning-artificialintelligence-activity-7480599114653614080-JPyM)
+<a href="https://www.linkedin.com/posts/divesh2027_computervision-deeplearning-artificialintelligence-activity-7480599114653614080-JPyM" target="_blank" rel="noopener">Original LinkedIn post</a>

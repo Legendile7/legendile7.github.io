@@ -59,7 +59,7 @@ const { Content } = await render(post);
               allowfullscreen
               hidden={Boolean(cover)}
             ></iframe>
-            <a class="video-link" href={`https://www.youtube.com/watch?v=${youtubeId}`}>Watch on YouTube</a>
+            <a class="video-link" href={`https://www.youtube.com/watch?v=${youtubeId}`} target="_blank" rel="noopener">Watch on YouTube</a>
           </>
         ) : cover && (
           <img class="post-cover" src={cover.src} width={cover.width} height={cover.height} alt={coverAlt ?? ''} decoding="async" />

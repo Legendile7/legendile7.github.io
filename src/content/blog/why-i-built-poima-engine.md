@@ -25,4 +25,4 @@ At UGA’s AI Builder Showcase, co-hosted by the OpenAI Student Collective, I sh
 
 I’m building Poima so anyone with a game idea can describe it, play a working version, and shape it from there.
 
-[Explore Poima Engine](https://poimaengine.com/)
+<a href="https://poimaengine.com/" target="_blank" rel="noopener">Explore Poima Engine</a>

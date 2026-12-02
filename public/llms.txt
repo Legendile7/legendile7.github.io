@@ -28,12 +28,6 @@ Divesh Gupta does security research, builds tools, and makes games.
 - ESP32 Gateway Security Research (2026), a hardware-first study of LLM assessment using live ESP32 display and I2C telemetry. [Research write-up](https://diveshgupta.com/blog/observation-driven-llm-assessment-of-embedded-systems/).
 - cycog (Nov 2026 to now): specialized security models and a benchmark harness that compares them with heuristics and frontier models.
 
-### Hackathons
-
-- StockSense (2026), inventory analysis for small businesses. https://devpost.com/software/stock-sense-mrakvp
-- Star Tank (2025), a financial literacy game. https://devpost.com/software/financial-analysis-game
-- Super Aid (2024), an emergency volunteer app. https://github.com/Legendile7/Super-Aid
-
 ### Machine Learning
 
 - Video Relighting with Latent Bridge Matching (2026), subject relighting with single-step LBM and optical flow.
@@ -49,6 +43,12 @@ Divesh Gupta does security research, builds tools, and makes games.
 - The Hack Pack Training Platform, practice challenges and competition hosting. https://thehackpack.org
 - UGA Game Builders Club Website, games and club membership. https://gamebuildersclub.com
 - Zetadeck, a workspace that brings work and money together. https://zetadeck.com
+
+### Hackathons
+
+- StockSense (2026), inventory analysis for small businesses. https://devpost.com/software/stock-sense-mrakvp
+- Star Tank (2025), a financial literacy game. https://devpost.com/software/financial-analysis-game
+- Super Aid (2024), an emergency volunteer app. https://github.com/Legendile7/Super-Aid
 
 ## Competitions
 
@@ -67,7 +67,7 @@ Divesh Gupta does security research, builds tools, and makes games.
 
 ## Certifications
 
-GIAC GSEC, CompTIA Security+, GIAC GFACT, Google Cybersecurity Certificate, Unity Certified Associate.
+GIAC Security Essentials (GSEC), Google Cybersecurity Certificate (earned in 2024), and CompTIA Security+ (expired in 2026).
 
 ## Contact
 

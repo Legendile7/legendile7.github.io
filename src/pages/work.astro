@@ -66,14 +66,6 @@ const sections: WorkSection[] = [
         ],
       },
       {
-        name: 'Hackathons',
-        items: [
-          { name: 'StockSense', when: '2026', desc: 'AI inventory intelligence to cut food waste for small businesses. Honorable Mention, UGAHacks 11. <a href="https://devpost.com/software/stock-sense-mrakvp" target="_blank" rel="noopener">Devpost</a>', html: true },
-          { name: 'Star Tank', when: '2025', desc: 'Shark Tank-style financial literacy quiz in Unity, with adaptive difficulty. UGAHacks X. <a href="https://devpost.com/software/financial-analysis-game" target="_blank" rel="noopener">Devpost</a>', html: true },
-          { name: 'Super Aid', when: '2024', desc: 'Emergency volunteer app in Unity and Firebase, built in 36 hours at UGAHacks 9. <a href="https://github.com/Legendile7/Super-Aid" target="_blank" rel="noopener">GitHub</a>', html: true },
-        ],
-      },
-      {
         name: 'Machine Learning',
         items: [
           { name: 'Video Relighting with Latent Bridge Matching', when: '2026', desc: 'Segments a subject out of video and relights it on a new background with single-step LBM. Optical flow fills skipped frames to cut render time. <a href="/blog/video-relighting-with-latent-bridge-matching/">Writeup</a>', html: true },
@@ -93,6 +85,14 @@ const sections: WorkSection[] = [
           { name: 'The Hack Pack Training Platform', desc: 'I built <a href="https://thehackpack.org" target="_blank" rel="noopener">thehackpack.org</a> for practice challenges and competition hosting.', html: true },
           { name: 'UGA Game Builders Club Website', desc: 'I built <a href="https://gamebuildersclub.com" target="_blank" rel="noopener">gamebuildersclub.com</a>, where members browse finished games and join the club.', html: true },
           { name: 'Zetadeck', when: '2026', desc: 'A workspace that brings work and money together, with an MCP server for AI assistants. Live at <a href="https://zetadeck.com" target="_blank" rel="noopener">zetadeck.com</a>.', html: true },
+        ],
+      },
+      {
+        name: 'Hackathons',
+        items: [
+          { name: 'StockSense', when: '2026', desc: 'AI inventory intelligence to cut food waste for small businesses. Honorable Mention, UGAHacks 11. <a href="https://devpost.com/software/stock-sense-mrakvp" target="_blank" rel="noopener">Devpost</a>', html: true },
+          { name: 'Star Tank', when: '2025', desc: 'Shark Tank-style financial literacy quiz in Unity, with adaptive difficulty. UGAHacks X. <a href="https://devpost.com/software/financial-analysis-game" target="_blank" rel="noopener">Devpost</a>', html: true },
+          { name: 'Super Aid', when: '2024', desc: 'Emergency volunteer app in Unity and Firebase, built in 36 hours at UGAHacks 9. <a href="https://github.com/Legendile7/Super-Aid" target="_blank" rel="noopener">GitHub</a>', html: true },
         ],
       },
     ],
@@ -120,10 +120,8 @@ const sections: WorkSection[] = [
     name: 'Certifications',
     items: [
       { name: 'GIAC Security Essentials (GSEC)', when: '2023 to 2027', desc: '' },
-      { name: 'CompTIA Security+', when: '2023 to 2026', desc: '' },
-      { name: 'GIAC Foundational Cybersecurity Technologies (GFACT)', when: '2022 to 2026', desc: '' },
-      { name: 'Google Cybersecurity Certificate', when: '2024', desc: '' },
-      { name: 'Unity Certified Associate: Game Developer', when: '2022 to 2025', desc: '' },
+      { name: 'Google Cybersecurity Certificate', when: 'Earned 2024', desc: '' },
+      { name: 'CompTIA Security+', when: 'Expired in 2026', desc: '' },
     ],
   },
 ];
@@ -133,7 +131,18 @@ const sections: WorkSection[] = [
   <p class="lead page-intro">Things I've built, researched, and brought people together for.</p>
   <div class="work-layout">
     <nav class="index" aria-label="Sections">
-      {sections.map((section) => <a href={`#${slug(section.name)}`}>{section.name}</a>)}
+      {sections.map((section) => (
+        <>
+          <a href={`#${slug(section.name)}`}>{section.name}</a>
+          {'subgroups' in section && (
+            <ul class="index-subgroups">
+              {section.subgroups.map((group) => (
+                <li><a href={`#${slug(group.name)}`}>{group.name}</a></li>
+              ))}
+            </ul>
+          )}
+        </>
+      ))}
     </nav>
     <div>
       {sections.map((section) => {
@@ -172,14 +181,20 @@ const sections: WorkSection[] = [
 
 <script>
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.index a'));
-  const sections = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') ?? '')).filter(Boolean) as HTMLElement[];
+  const sections = links.map((link) => ({
+    link,
+    target: document.getElementById(link.hash.slice(1)),
+  }));
   const mark = () => {
     const line = window.innerHeight * 0.3;
-    let current = sections[0];
-    for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s;
-    for (const a of links) a.setAttribute('aria-current', a.getAttribute('href') === `#${current.id}` ? 'true' : 'false');
+    let current = links[0];
+    for (const { link, target } of sections) {
+      if (link.getClientRects().length && target && target.getBoundingClientRect().top <= line) current = link;
+    }
+    for (const link of links) link.setAttribute('aria-current', link === current ? 'location' : 'false');
   };
   window.addEventListener('scroll', mark, { passive: true });
+  window.addEventListener('resize', mark);
   mark();
 </script>
 
@@ -188,7 +203,9 @@ const sections: WorkSection[] = [
   .index { position: sticky; top: 32px; display: flex; flex-direction: column; gap: 10px; margin-top: 3.5rem; padding-top: 18px; }
   .index a { color: var(--ink-3); font-size: 0.95rem; }
   .index a:hover { color: var(--ink); text-decoration: none; }
-  .index a[aria-current='true'] { color: var(--accent); }
+  .index a[aria-current='location'] { color: var(--accent); }
+  .index-subgroups { display: grid; gap: 5px; padding-left: 1rem; margin: -4px 0 0; list-style: none; }
+  .index-subgroups a { font-size: 0.875rem; }
   .work-group, .project-group, .list li { scroll-margin-top: 32px; }
   .work-group h2 { margin-bottom: 1.25rem; }
   .project-group + .project-group { margin-top: 2.5rem; }
@@ -205,7 +222,8 @@ const sections: WorkSection[] = [
     .work-layout { grid-template-columns: 1fr; gap: 0; }
     .index { position: static; flex-direction: row; flex-wrap: wrap; gap: 0 16px; margin-top: 1.25rem; padding-top: 0; }
     .index a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); }
-    .index a[aria-current='true'] { color: var(--accent); text-decoration: underline; }
+    .index a[aria-current='location'] { color: var(--accent); text-decoration: underline; }
+    .index-subgroups { display: none; }
     .work-group:first-child { margin-top: 1.75rem; }
   }
 </style>
