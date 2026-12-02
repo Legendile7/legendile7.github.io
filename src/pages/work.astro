@@ -201,8 +201,15 @@ const sections: WorkSection[] = [
   .index-children { margin-left: 1px; padding-left: 12px; border-left: 1px solid var(--rule); }
   .work-group, .project-group, .list li { scroll-margin-top: 32px; }
   .work-group h2 { margin-bottom: 1.25rem; }
-  .project-group + .project-group { margin-top: 2rem; }
-  .project-group h3 { margin-bottom: 0.75rem; font-size: 1.2rem; }
+  .project-group + .project-group { margin-top: 2.5rem; }
+  .project-group > h3 {
+    margin-bottom: 0.75rem;
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
   .role { display: block; color: var(--ink-2); font-weight: 400; }
   @media (max-width: 760px) {
     .work-layout { grid-template-columns: 1fr; gap: 0; }
