@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { emailAddress, githubUrl, linkedinUrl } from '../contact';
+---
+<Base title="Contact Divesh Gupta" description="Contact Divesh Gupta by email, GitHub, or LinkedIn.">
+  <h1 data-decode>Contact</h1>
+  <ul class="contact-links">
+    <li><a class="text-link" href={`mailto:${emailAddress}`}><Icon name="mail" size={19} /> {emailAddress}</a></li>
+    <li><a class="text-link" href={githubUrl} target="_blank" rel="noopener"><Icon name="github" size={19} /> GitHub</a></li>
+    <li><a class="text-link" href={linkedinUrl} target="_blank" rel="noopener"><Icon name="linkedin" size={19} /> LinkedIn</a></li>
+  </ul>
+</Base>
+
+<style>
+  .contact-links { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+  .contact-links a { min-height: 44px; }
+  .contact-links a:hover svg { transform: none; }
+</style>

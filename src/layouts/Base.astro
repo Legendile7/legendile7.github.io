@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import Starfield from '../components/Starfield.astro';
 import Horizon from '../components/Horizon.astro';
+import Icon from '../components/Icon.astro';
+import { emailAddress, githubUrl, linkedinUrl } from '../contact';
 interface Props {
   title: string;
   description?: string;
@@ -11,8 +13,7 @@ const { title, description = 'Divesh Gupta is a security researcher, founder, an
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL('/og.png?v=2', Astro.site).href;
-const email = 'work@diveshgupta.com';
-const emailLink = `mailto:${email}`;
+const emailLink = `mailto:${emailAddress}`;
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -30,8 +31,8 @@ const person = {
   address: { '@type': 'PostalAddress', addressLocality: 'Athens', addressRegion: 'GA', addressCountry: 'US' },
   knowsAbout: ['Cybersecurity', 'Vulnerability research', 'Firmware analysis', 'Capture the Flag', 'Game development', 'Agentic AI'],
   sameAs: [
-    'https://github.com/Legendile7',
-    'https://www.linkedin.com/in/divesh2027/',
+    githubUrl,
+    linkedinUrl,
     'https://ctftime.org/team/315917',
     'https://thehackpack.org',
     'https://vaultpoint.systems',
@@ -46,6 +47,7 @@ const links = [
   { href: '/work/', label: 'Work' },
   ...(hasPosts ? [{ href: '/blog/', label: 'Blog' }] : []),
   { href: '/resume/', label: 'Resume' },
+  { href: '/contact/', label: 'Contact' },
 ];
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
@@ -112,9 +114,9 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
     <Horizon />
     <footer class="bottom">
-      <a class="footer-email" href={emailLink}>{email}</a>
-      <a href="https://github.com/Legendile7" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/divesh2027/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="footer-link" href={emailLink} aria-label={`Email ${emailAddress}`}><Icon name="mail" size={18} /></a>
+      <a class="footer-link" href={githubUrl} target="_blank" rel="noopener" aria-label="GitHub"><Icon name="github" size={18} /></a>
+      <a class="footer-link" href={linkedinUrl} target="_blank" rel="noopener" aria-label="LinkedIn"><Icon name="linkedin" size={18} /></a>
     </footer>
 
     <script>
@@ -229,11 +231,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   main { flex: 1; padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 120px); }
   .home-main { padding-top: 0; padding-bottom: 0; }
 
-  .bottom { border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 0.92rem; align-items: center; }
+  .bottom { color: var(--ink-2); align-items: center; justify-content: flex-end; gap: 4px; padding-block: 12px; }
   body > .bottom { width: 100%; padding-inline: max(var(--gutter), calc((100% - 1120px) / 2)); background: #03040a; margin-top: -1px; border-top: 0; }
   .bottom a { color: var(--ink-2); }
   .bottom a:hover { color: var(--ink); }
-  .footer-email { margin-right: auto; }
+  .footer-link { display: inline-grid; place-items: center; width: 44px; height: 44px; }
 
   .lead { font-size: 1.25rem; color: var(--ink); }
   .section { margin-top: 3.5rem; }
@@ -277,8 +279,6 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     }
     .mobile-menu nav a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; }
     .mobile-menu nav a:focus-visible { outline-offset: -2px; }
-    .bottom { gap: 12px 24px; }
-    .footer-email { flex-basis: 100%; }
     .list li { grid-template-columns: 1fr; }
     .list .when { grid-row: 1; }
   }

@@ -10,6 +10,7 @@ Divesh Gupta does security research, builds tools, and makes games.
 - [Work](https://diveshgupta.com/work/): Experience, projects, competitions, talks, and certifications.
 - [Blog](https://diveshgupta.com/blog/): Notes on security research, tools, and games.
 - [Resume](https://diveshgupta.com/resume/): Resume as PDF.
+- [Contact](https://diveshgupta.com/contact/): Work email, GitHub, and LinkedIn.
 
 ## Experience
 
