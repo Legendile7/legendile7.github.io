@@ -1,15 +1,1 @@
-<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>Renasca simplified mark</title>
-<desc>Simplified version of the Renasca crystal mark without the fine ring and tick detail, for legibility at small sizes like favicons.</desc>
-
-<rect x="48" y="48" width="416" height="416" fill="#15151a"/>
-
-<path d="M256,120 L244,175 L262,220 L240,270 L258,330 L256,392 L197,300 L170,205 Z" fill="#4a4a52"/>
-<path d="M256,120 L244,175 L170,205 Z" fill="#5b5b64"/>
-<path d="M197,300 L258,330 L256,392 Z" fill="#34343a"/>
-
-<path d="M256,120 L244,175 L262,220 L240,270 L258,330 L256,392 L315,300 L342,205 Z" fill="#ff7a45"/>
-<path d="M256,120 L244,175 L342,205 Z" fill="#ffb35c"/>
-<path d="M315,300 L258,330 L256,392 Z" fill="#e8542e"/>
-
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" role="img" viewBox="0 0 512 512"><title>Renasca simplified mark</title><desc>Simplified version of the Renasca crystal mark without the fine ring and tick detail, for legibility at small sizes like favicons.</desc><rect width="416" height="416" x="48" y="48" fill="#15151a"/><path fill="#4a4a52" d="M256,120 L244,175 L262,220 L240,270 L258,330 L256,392 L197,300 L170,205 Z"/><path fill="#5b5b64" d="M256,120 L244,175 L170,205 Z"/><path fill="#34343a" d="M197,300 L258,330 L256,392 Z"/><path fill="#ff7a45" d="M256,120 L244,175 L262,220 L240,270 L258,330 L256,392 L315,300 L342,205 Z"/><path fill="#ffb35c" d="M256,120 L244,175 L342,205 Z"/><path fill="#e8542e" d="M315,300 L258,330 L256,392 Z"/></svg>
