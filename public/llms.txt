@@ -61,6 +61,7 @@ Divesh Gupta does security research, builds tools, and makes games.
 
 ## Talks
 
+- Cybersecurity for High School Students (2026). Presented at Georgia Possible, covering phishing, password security, and cybersecurity education and careers.
 - Signals and Safeguards (2026). Presented at the International Town and Gown Association conference with Jeremy Daniel.
 - Bridging Learning and Community Impact (2025). Presented at the Engaged Scholarship Consortium conference with Manav Dhanani.
 
