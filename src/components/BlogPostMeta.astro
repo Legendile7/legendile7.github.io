@@ -16,18 +16,12 @@ const minutes = Math.max(1, Math.ceil(words / 200));
 ---
 
 <div class="post-meta">
-  {category && (
-    <>
-      <span class="post-category">{category}</span>
-      <span aria-hidden="true">·</span>
-    </>
-  )}
+  {category && <span class="post-category">{category}</span>}
   <time datetime={date.toISOString().slice(0, 10)}>{published}</time>
-  <span aria-hidden="true">·</span>
   <span>{minutes} min read</span>
 </div>
 
 <style>
-  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: var(--ink-2); font-size: 0.875rem; }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; color: var(--ink-2); font-size: 0.875rem; }
   .post-category { color: var(--accent); font-weight: 600; }
 </style>

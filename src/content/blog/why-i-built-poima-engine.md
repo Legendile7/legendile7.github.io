@@ -1,11 +1,11 @@
 ---
 title: Why I Built Poima Engine
 description: I built Poima so agents can playtest the games they make and use what happened to improve the next build.
-date: 2026-12-02T01:21:50-05:00
+date: 2026-11-20
 category: Games
 tags:
-  - Codex
-  - Game engines
+  - LLMs
+  - Game Engine
   - Playtesting
 draft: false
 lead: What if the agent building a game could play it, too?

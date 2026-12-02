@@ -11,7 +11,7 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))].
 ---
 <Base title="Blog by Divesh Gupta" description="Notes from Divesh Gupta on security research, tools, and games.">
   <h1 data-decode>Blog</h1>
-  <p class="lead page-intro">I write about security research, tools, and games.</p>
+  <p class="lead page-intro">I write about security research, tools, and games. <a href="/rss.xml">RSS feed</a></p>
   <div class="blog-index">
     {posts.length > 0 && (
       <form class="blog-filters" role="search" aria-label="Blog posts" hidden>
