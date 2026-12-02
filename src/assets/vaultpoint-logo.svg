@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="100%" height="100%">
+  <!-- Rebalanced V Shape (Changed to White) -->
+  <path d="M 50 150
+           L 290 150
+           L 443 405
+           L 398 480
+           L 260 250
+           L 200 250
+           L 500 750
+           L 800 250
+           L 740 250
+           L 602 480
+           L 557 405
+           L 710 150
+           L 950 150
+           L 500 900 Z"
+        fill="#ffffff" />
+
+  <!-- Center Dot -->
+  <circle cx="500" cy="545" r="55" fill="#9a2a1e" />
+</svg>

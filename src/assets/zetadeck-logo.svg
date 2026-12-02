@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="19 15 62 68" width="62" height="68" role="img" aria-label="Zetadeck">
+  <g fill="none" stroke="#3676df" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- uppercase zeta (Z); its bottom bar is the first deck layer -->
+    <path d="M26 22 L74 22 L26 50 L74 50"/>
+    <!-- deck: two more layers, same width and weight, evenly spaced -->
+    <path d="M26 63 L74 63" opacity="0.85"/>
+    <path d="M26 76 L74 76" opacity="0.7"/>
+  </g>
+</svg>

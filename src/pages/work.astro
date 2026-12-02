@@ -1,11 +1,22 @@
 ---
 import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import gameBuildersLogo from '../assets/game-builders-logo.svg';
+import hackPackLogo from '../assets/hack-pack-logo.webp';
+import noeloLogo from '../assets/noelo-logo.webp';
+import overshockLogo from '../assets/overshock-logo.webp';
+import poimaLogo from '../assets/poima-logo.svg';
+import renascaLogo from '../assets/renasca-logo.svg';
+import ugaCviogLogo from '../assets/uga-cviog-logo.webp';
+import vaultpointLogo from '../assets/vaultpoint-logo.svg';
+import zetadeckLogo from '../assets/zetadeck-logo.svg';
 import Base from '../layouts/Base.astro';
 
 interface WorkItem {
   id?: string;
   name: string;
   nameHtml?: boolean;
+  logo?: ImageMetadata;
   role?: string;
   when?: string;
   desc: string;
@@ -30,22 +41,24 @@ const sections: WorkSection[] = [
         id: 'incoming-undergraduate-research-assistant-noelo-lab-university-of-georgia',
         name: 'Incoming Undergraduate Research Assistant, <a href="https://noelo.org/" target="_blank" rel="noopener">Noelo Lab</a>, University of Georgia',
         nameHtml: true,
+        logo: noeloLogo,
         when: 'Jan 2027',
         desc: '',
       },
       {
-        name: 'VaultPoint Systems, Cofounder', when: '2026 to now',
+        name: 'VaultPoint Systems, Cofounder', logo: vaultpointLogo, when: '2026 to now',
         desc: 'Cofounded through UGA’s Franklin CREATE program. I lead product and engineering. <a href="https://vaultpoint.systems" target="_blank" rel="noopener">vaultpoint.systems</a>', html: true,
       },
       {
         id: 'uga-cyberarch-r-d-lead',
         name: 'University of Georgia, Carl Vinson Institute of Government',
+        logo: ugaCviogLogo,
         role: 'Research & Development Lead, CyberArch',
         when: 'Dec 2024 to Nov 2026',
         desc: 'I led the nine-person R&D team at CyberArch, a clinic that offered free security reviews to Georgia governments, schools, and small businesses. I attended the 2026 EDUCAUSE Annual Conference as a Professional Pipeline Scholar.',
       },
-      { id: 'the-hack-pack-founding-president', name: 'The Hack Pack, Founder and President', when: '2024 to now', desc: 'I founded UGA’s applied cybersecurity club, which now has 400+ lifetime members. Team record on <a href="https://ctftime.org/team/315917" target="_blank" rel="noopener">CTFtime</a>.', html: true },
-      { name: 'UGA Game Builders Club, Web Dev Officer', when: '2024 to now', desc: 'I previously served as consulting officer and programming officer.' },
+      { id: 'the-hack-pack-founding-president', name: 'The Hack Pack, Founder and President', logo: hackPackLogo, when: '2024 to now', desc: 'I founded UGA’s applied cybersecurity club, which now has 400+ lifetime members. Team record on <a href="https://ctftime.org/team/315917" target="_blank" rel="noopener">CTFtime</a>.', html: true },
+      { name: 'UGA Game Builders Club, Web Dev Officer', logo: gameBuildersLogo, when: '2024 to now', desc: 'I previously served as consulting officer and programming officer.' },
     ],
   },
   {
@@ -74,9 +87,9 @@ const sections: WorkSection[] = [
       {
         name: 'Games',
         items: [
-          { name: 'Poima Engine', when: '2026', desc: 'Agent-native 3D game engine with a C++20 core and Vulkan rendering. I architect it and direct the agents that build it. <a href="https://poimaengine.com" target="_blank" rel="noopener">poimaengine.com</a>', html: true },
-          { name: 'Overshock Studios', when: 'Ongoing', desc: 'My games and game jam entries on <a href="https://overshock-studios.itch.io/" target="_blank" rel="noopener">itch.io</a>.', html: true },
-          { name: 'Renasca Studios', when: 'Ongoing', desc: 'Minecraft mods on <a href="https://www.curseforge.com/members/renascastudios/projects" target="_blank" rel="noopener">CurseForge</a>.', html: true },
+          { name: 'Poima Engine', logo: poimaLogo, when: '2026', desc: 'Agent-native 3D game engine with a C++20 core and Vulkan rendering. I architect it and direct the agents that build it. <a href="https://poimaengine.com" target="_blank" rel="noopener">poimaengine.com</a>', html: true },
+          { name: 'Overshock Studios', logo: overshockLogo, when: 'Ongoing', desc: 'My games and game jam entries on <a href="https://overshock-studios.itch.io/" target="_blank" rel="noopener">itch.io</a>.', html: true },
+          { name: 'Renasca Studios', logo: renascaLogo, when: 'Ongoing', desc: 'Minecraft mods on <a href="https://www.curseforge.com/members/renascastudios/projects" target="_blank" rel="noopener">CurseForge</a>.', html: true },
         ],
       },
       {
@@ -84,7 +97,7 @@ const sections: WorkSection[] = [
         items: [
           { name: 'The Hack Pack Training Platform', desc: 'I built <a href="https://thehackpack.org" target="_blank" rel="noopener">thehackpack.org</a> for practice challenges and competition hosting.', html: true },
           { name: 'UGA Game Builders Club Website', desc: 'I built <a href="https://gamebuildersclub.com" target="_blank" rel="noopener">gamebuildersclub.com</a>, where members browse finished games and join the club.', html: true },
-          { name: 'Zetadeck', when: '2026', desc: 'A workspace that brings work and money together, with an MCP server for AI assistants. Live at <a href="https://zetadeck.com" target="_blank" rel="noopener">zetadeck.com</a>.', html: true },
+          { name: 'Zetadeck', logo: zetadeckLogo, when: '2026', desc: 'A workspace that brings work and money together, with an MCP server for AI assistants. Live at <a href="https://zetadeck.com" target="_blank" rel="noopener">zetadeck.com</a>.', html: true },
         ],
       },
       {
@@ -159,7 +172,10 @@ const sections: WorkSection[] = [
                 <ul class="list">
                   {group.items.map((it) => (
                     <li id={it.id ?? slug(it.name)}>
-                      <span class="name">{it.nameHtml ? <Fragment set:html={it.name} /> : it.name}{it.role && <span class="role">{it.role}</span>}</span>
+                      <span class:list={['name', { 'with-logo': it.logo }]}>
+                        {it.logo && <img class="work-logo" src={it.logo.src} width="32" height="32" alt="" decoding="async" />}
+                        <span>{it.nameHtml ? <Fragment set:html={it.name} /> : it.name}{it.role && <span class="role">{it.role}</span>}</span>
+                      </span>
                       {it.when && <span class="when">{it.when}</span>}
                       {it.desc && (
                         <p class="desc">
@@ -218,6 +234,8 @@ const sections: WorkSection[] = [
     text-transform: uppercase;
   }
   .role { display: block; color: var(--ink-2); font-weight: 400; }
+  .with-logo { display: flex; align-items: center; gap: 0.7rem; }
+  .work-logo { flex: none; object-fit: contain; border-radius: 6px; }
   @media (max-width: 760px) {
     .work-layout { grid-template-columns: 1fr; gap: 0; }
     .index { position: static; flex-direction: row; flex-wrap: wrap; gap: 0 16px; margin-top: 1.25rem; padding-top: 0; }
