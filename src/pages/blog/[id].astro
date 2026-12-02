@@ -8,11 +8,11 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 const { post } = Astro.props;
-const { cover, coverAlt, description, lead, paperPdf, paperPreview, tags, title, youtubeId } = post.data;
+const { cover, coverAlt, description, lead, paperPdf, paperPreview, tags, title, video, youtubeId } = post.data;
 const { Content } = await render(post);
 ---
 <Base title={`${title} by Divesh Gupta`} description={description}>
-  <article class:list={['post', { 'with-media': cover || youtubeId }]}>
+  <article class:list={['post', { 'with-media': cover || youtubeId || video }]}>
     <header class="post-header">
       <a class="back-link" href="/blog/">← Back to blog</a>
       <div class="post-intro">
@@ -22,9 +22,22 @@ const { Content } = await render(post);
         <BlogTags tags={tags} />
       </div>
     </header>
-    {(cover || youtubeId) && (
-      <aside class="post-media" aria-label={youtubeId ? 'Demo video' : 'Article photo'}>
-        {youtubeId ? (
+    {(cover || youtubeId || video) && (
+      <aside class="post-media" aria-label={youtubeId || video ? 'Demo video' : 'Article photo'}>
+        {video ? (
+          <>
+            <video class="post-cover" controls playsinline preload="metadata" poster={cover?.src} width={cover?.width} height={cover?.height} aria-label={coverAlt ?? title}>
+              <source src={video.src} type="video/mp4" />
+              <track kind="captions" src={video.captions} srclang="en" label="English" />
+            </video>
+            {video.still && (
+              <a class="video-still" href={video.still.src} aria-label="Open full-size render time chart">
+                <img class="post-cover" src={video.still.src} width={video.still.width} height={video.still.height} alt={video.stillAlt ?? ''} decoding="async" />
+              </a>
+            )}
+            <a class="video-link" href={video.src} download>Download video</a>
+          </>
+        ) : youtubeId ? (
           <>
             {cover && (
               <button class="video-preview" type="button" aria-label="Play Winter Village video" hidden>
@@ -107,6 +120,7 @@ const { Content } = await render(post);
   .video-preview:hover span, .video-preview:focus-visible span { border-color: var(--accent); transform: scale(1.06); }
   .video-preview:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   .video-link { display: inline-block; margin-top: 0.6rem; font-size: 0.875rem; }
+  .video-still { display: block; margin-top: 1rem; cursor: zoom-in; }
   .prose { max-width: var(--measure); font-size: 1.075rem; line-height: 1.75; }
   .paper-embed { margin-top: clamp(2.5rem, 6vw, 5rem); }
   .paper-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-bottom: 1rem; }

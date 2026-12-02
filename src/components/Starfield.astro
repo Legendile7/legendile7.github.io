@@ -1,10 +1,16 @@
 ---
 // Full-page deep-space backdrop: layered parallax stars, slow twinkle,
 // the occasional meteor, and a soft nebula wash. Purely decorative.
+const showAirliner = false;
 ---
 <div class="space" aria-hidden="true">
   <div class="nebula"></div>
   <canvas class="sky"></canvas>
+  {showAirliner && <svg class="airliner" viewBox="-16 -8 32 16" width="26" height="13" focusable="false">
+    <path d="m-13 0-2-4 2.5.2 3.5 3 7.5-.3-4.5-5 2.5.1L4-1.4l6 .2q4 .2 5 1.7-1 .9-5 .9H3l-7 4.5h-2l3.5-4.7L-10 1Z" fill="#495065" />
+    <circle cx="-4" cy="5.6" r="1" fill="#df9280" />
+    <circle class="airliner-light" cx="11" cy="0" r="1.35" fill="#ffe6ba" />
+  </svg>}
   <div class="shade"></div>
 </div>
 
@@ -48,7 +54,7 @@
     }
 
 
-    let last = 0, t = 0, next = 4 + Math.random() * 6, frame = 0;
+    let last = 0, t = 0, next = 25 + Math.random() * 25, frame = 0;
     function draw(now: number) {
       const dt = Math.min((now - (last || now)) / 1000, 0.05); last = now;
       if (!motion.matches) t += dt;
@@ -70,7 +76,7 @@
       if (!motion.matches) {
         next -= dt;
         if (next <= 0) {
-          next = 7 + Math.random() * 12;
+          next = 45 + Math.random() * 40;
           const ang = Math.PI / 5 + Math.random() * 0.3;
           meteors.push({ x: Math.random() * w * 0.8, y: Math.random() * h * 0.35, vx: Math.cos(ang) * 900, vy: Math.sin(ang) * 900, life: 0, max: 0.9 });
         }
@@ -112,5 +118,15 @@
     filter: blur(20px);
   }
   .sky { position: absolute; inset: 0; }
+  .airliner { position: absolute; left: -34px; top: 23%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .airliner { animation: overflight 135s linear 9s infinite; }
+    .airliner-light { animation: flight-light 2.7s ease-in-out infinite; }
+  }
+  @keyframes overflight {
+    0% { transform: translate(0, 0) rotate(-3deg); }
+    24%, 100% { transform: translate(calc(100vw + 70px), -6vh) rotate(-3deg); }
+  }
+  @keyframes flight-light { 0%, 35%, 100% { opacity: 0.22; } 15% { opacity: 0.95; } }
   .shade { position: absolute; inset: 0; background: radial-gradient(ellipse 58% 70% at 50% 42%, rgba(6, 8, 15, 0.72), rgba(6, 8, 15, 0) 70%); }
 </style>

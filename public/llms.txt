@@ -7,7 +7,6 @@ Divesh Gupta does security research, builds tools, and makes games.
 ## Pages
 
 - [Home](https://diveshgupta.com/): Introduction.
-- [About](https://diveshgupta.com/about/): Who he is and what he works on.
 - [Work](https://diveshgupta.com/work/): Experience, projects, competitions, talks, and certifications.
 - [Blog](https://diveshgupta.com/blog/): Notes on security research, tools, and games.
 - [Resume](https://diveshgupta.com/resume/): Resume as PDF.
@@ -17,7 +16,7 @@ Divesh Gupta does security research, builds tools, and makes games.
 - Incoming Undergraduate Research Assistant, [Noelo Lab](https://noelo.org/), University of Georgia (Jan 2027).
 - VaultPoint Systems, Cofounder (2026 to now). https://vaultpoint.systems
 - Research & Development Lead, CyberArch, University of Georgia, Carl Vinson Institute of Government (Dec 2024 to Nov 2026).
-- The Hack Pack, Founder and President (2024 to now). UGA's applied cybersecurity club, 300 members.
+- The Hack Pack, Founder and President (2024 to now). UGA's applied cybersecurity club, 400+ lifetime members.
 - UGA Game Builders Club, Web Dev Officer (2024 to now). Previously consulting officer and programming officer.
 
 ## Projects
@@ -50,15 +49,15 @@ Divesh Gupta does security research, builds tools, and makes games.
 - The Hack Pack Training Platform, practice challenges and competition hosting. https://thehackpack.org
 - UGA Game Builders Club Website, games and club membership. https://gamebuildersclub.com
 - Zetadeck, a workspace that brings work and money together. https://zetadeck.com
-- RiskGuard, security compliance for pre-seed startups. https://vaultpoint.systems/products/riskguard
 
 ## Competitions
 
+- BSides Augusta CTF 2026: 1st place.
 - CSAW CTF Qualifiers 2026: 2nd in North America.
 - CSAW Embedded Security Challenge 2026: North American finalist.
 - NCAE CyberGames 2025: 2nd place, Southeast regionals.
 - Crimson Defense CTF 2025: 4th place.
-- National Cyber League 2021 to 2026: 100th percentile individual, Spring 2025.
+- National Cyber League (2021 to 2026). Ten seasons. The latest results were 100th percentile individual and 98th percentile team.
 
 ## Talks
 
@@ -71,6 +70,6 @@ GIAC GSEC, CompTIA Security+, GIAC GFACT, Google Cybersecurity Certificate, Unit
 
 ## Contact
 
-- Email: diveshg9@gmail.com
+- Email: work@diveshgupta.com
 - GitHub: https://github.com/Legendile7
 - LinkedIn: https://www.linkedin.com/in/divesh2027/

@@ -14,6 +14,9 @@ const blog = defineCollection({
     cover: image().optional(),
     coverAlt: z.string().optional(),
     youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
+    video: z.object({
+      src: z.string(), captions: z.string(), still: image().optional(), stillAlt: z.string().optional(),
+    }).optional(),
     paperPdf: z.string().optional(),
     paperPreview: z.string().optional(),
   }),

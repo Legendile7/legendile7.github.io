@@ -11,13 +11,15 @@ const { title, description = 'Divesh Gupta is a security researcher, founder, an
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL('/og.png', Astro.site).href;
+const email = 'work@diveshgupta.com';
+const emailLink = `mailto:${email}`;
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Divesh Gupta',
   url: Astro.site?.href,
   image: ogImage,
-  email: 'mailto:diveshg9@gmail.com',
+  email: emailLink,
   jobTitle: 'Security Researcher',
   description,
   affiliation: [
@@ -41,7 +43,6 @@ const person = {
 const hasPosts = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/about/', label: 'About' },
   { href: '/work/', label: 'Work' },
   ...(hasPosts ? [{ href: '/blog/', label: 'Blog' }] : []),
   { href: '/resume/', label: 'Resume' },
@@ -99,7 +100,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
     <Horizon />
     <footer class="bottom">
-      <a class="footer-email" href="mailto:diveshg9@gmail.com">diveshg9@gmail.com</a>
+      <a class="footer-email" href={emailLink}>{email}</a>
       <a href="https://github.com/Legendile7" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/divesh2027/" target="_blank" rel="noopener">LinkedIn</a>
     </footer>

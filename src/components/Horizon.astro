@@ -2,6 +2,7 @@
 // Night skyline across a river: towers on the far bank, their lights
 // reflected and broken up in the water below. Generated once at build time.
 const W = 1600, H = 300, BANK = 190;
+const showShips = false;
 let seed = 2718;
 const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
@@ -31,6 +32,17 @@ for (let i = 0; i < 70; i++) {
   const rx = rand() * W, ry = BANK + 6 + rand() * 90, len = 20 + rand() * 90;
   ripples.push(`M${rx.toFixed(1)} ${ry.toFixed(1)} h${len.toFixed(1)}`);
 }
+const road = 'M1152 172 C1210 172 1250 154 1304 154 H1620';
+const eastLane = 'M1152 169 C1210 169 1250 151 1304 151 H1620';
+const westLane = 'M1620 153 H1304 C1250 153 1210 171 1152 171';
+const traffic = [
+  { path: eastLane, duration: 15, delay: 4, color: '#6c7691' },
+  { path: eastLane, duration: 15, delay: 9, color: '#334063' },
+  { path: eastLane, duration: 15, delay: 12, color: '#87634d' },
+  { path: westLane, duration: 19, delay: 1, color: '#344d67' },
+  { path: westLane, duration: 19, delay: 8, color: '#637087' },
+  { path: westLane, duration: 19, delay: 13, color: '#946455' },
+];
 ---
 <svg class="horizon" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true">
   <defs>
@@ -48,6 +60,25 @@ for (let i = 0; i < 70; i++) {
       <stop offset="1" stop-color="#fff" stop-opacity="0" />
     </linearGradient>
     <mask id="reflectmask"><rect x="0" y={BANK} width={W} height={H - BANK} fill="url(#reflectfade)" /></mask>
+    <g id="highway-bridge">
+      <!-- A low steel arch with slender hangers above the far bank. -->
+      <path d="M1236 164v26m60-36v36m156-36v36m85-36v36" stroke="#101422" stroke-width="5" />
+      <path d="M1294 154 Q1374 86 1454 154" fill="none" stroke="#1d2331" stroke-width="3.4" />
+      <path d="M1294 153 Q1374 85 1454 153" fill="none" stroke="#5e5560" stroke-width="0.85" />
+      {[1, 2, 3, 4, 5, 6, 7].map((i) => {
+        const t = i / 8;
+        const x = 1294 + 160 * t;
+        return <line x1={x} x2={x} y1={154 - 136 * t * (1 - t)} y2="154" stroke="#343343" stroke-width="1" />;
+      })}
+      <path d={road} fill="none" stroke="#121624" stroke-width="6.5" />
+      <path d={road} fill="none" stroke="#45414b" stroke-width="0.8" transform="translate(0 2.4)" />
+      {[1312, 1356, 1400, 1444, 1488, 1532, 1576].map((x) => (
+        <g>
+          <path d={`M${x} 152v-5h2`} fill="none" stroke="#282b39" stroke-width="1" />
+          <rect x={x + 1} y="146.6" width="2" height="1.15" fill="#cda473" />
+        </g>
+      ))}
+    </g>
     <filter id="waterwobble" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.015 0.09" numOctaves="2" seed="4" result="noise">
         <animate attributeName="baseFrequency" values="0.015 0.09;0.02 0.11;0.015 0.09" dur="14s" repeatCount="indefinite" />
@@ -55,6 +86,20 @@ for (let i = 0; i < 70; i++) {
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
       <feGaussianBlur stdDeviation="0.6" />
     </filter>
+    <g id="waterfront-buildings" class="city">
+      {towers.map((t) => (
+        <>
+          <rect x={t.x.toFixed(1)} y={(BANK - t.h).toFixed(1)} width={t.w.toFixed(1)} height={t.h.toFixed(1)} fill="#06080f" />
+          {t.spire && <rect x={(t.x + t.w / 2 - 1).toFixed(1)} y={(BANK - t.h - 30).toFixed(1)} width="2" height="30" fill="#06080f" />}
+          {t.spire && <circle class="beacon" cx={(t.x + t.w / 2).toFixed(1)} cy={(BANK - t.h - 31).toFixed(1)} r="1.6" fill="#ff5a5a" />}
+        </>
+      ))}
+      <g class="windows">
+        {towers.flatMap((t) => t.windows.map((wn) => (
+          <rect x={wn.x.toFixed(1)} y={wn.y.toFixed(1)} width="2.4" height="3.4" fill={wn.dim ? '#8a6a3f' : '#f3c98a'} opacity={wn.dim ? 0.55 : 0.9} />
+        )))}
+      </g>
+    </g>
   </defs>
 
   <ellipse cx="800" cy={BANK} rx="700" ry="150" fill="url(#cityglow)" />
@@ -63,40 +108,126 @@ for (let i = 0; i < 70; i++) {
     {distant.map((d) => <rect x={d.x.toFixed(1)} y={(BANK - d.h).toFixed(1)} width={d.w.toFixed(1)} height={d.h.toFixed(1)} />)}
   </g>
 
-  <g class="city">
-    {towers.map((t) => (
-      <>
-        <rect x={t.x.toFixed(1)} y={(BANK - t.h).toFixed(1)} width={t.w.toFixed(1)} height={t.h.toFixed(1)} fill="#06080f" />
-        {t.spire && <rect x={(t.x + t.w / 2 - 1).toFixed(1)} y={(BANK - t.h - 30).toFixed(1)} width="2" height="30" fill="#06080f" />}
-        {t.spire && <circle class="beacon" cx={(t.x + t.w / 2).toFixed(1)} cy={(BANK - t.h - 31).toFixed(1)} r="1.6" fill="#ff5a5a" />}
-      </>
-    ))}
-    <g class="windows">
-      {towers.flatMap((t) => t.windows.map((wn) => (
-        <rect x={wn.x.toFixed(1)} y={wn.y.toFixed(1)} width="2.4" height="3.4" fill={wn.dim ? '#8a6a3f' : '#f3c98a'} opacity={wn.dim ? 0.55 : 0.9} />
-      )))}
-    </g>
-  </g>
 
-  <rect x="0" y={BANK} width={W} height={H - BANK} fill="url(#water)" />
-  <g class="reflection" mask="url(#reflectmask)">
-    <g filter="url(#waterwobble)">
-      <g transform={`translate(0 ${BANK * 2}) scale(1 -1.3)`}>
-        {towers.map((t) => <rect x={t.x.toFixed(1)} y={(BANK - t.h).toFixed(1)} width={t.w.toFixed(1)} height={t.h.toFixed(1)} fill="#0c1020" />)}
-        {towers.flatMap((t) => t.windows.map((wn) => (
-          <rect x={wn.x.toFixed(1)} y={wn.y.toFixed(1)} width="2.4" height="2" fill={wn.dim ? '#8a6a3f' : '#f3c98a'} opacity={wn.dim ? 0.4 : 0.7} />
-        )))}
+  <use href="#highway-bridge" />
+  <g class="bridge-traffic">
+    {traffic.map((car) => (
+      <g>
+        <path d="M4 0l6 -0.5v1Z" fill="#eacda2" opacity="0.17" />
+        <rect x="-5" y="-1.6" width="9" height="2.6" rx="1" fill={car.color} />
+        <rect x="-1.8" y="-1.2" width="4" height="2.4" rx="0.6" fill="#131b2e" />
+        <path d="M4.6 -1v0.7m0 0.6v0.7" stroke="#f6dfba" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M-4.6 -1v0.7m0 0.6v0.7" stroke="#d1785b" stroke-width="0.8" stroke-linecap="round" />
+        <animateMotion path={car.path} begin={`-${car.delay}s`} dur={`${car.duration}s`} repeatCount="indefinite" rotate="auto" />
+      </g>
+    ))}
+  </g>
+  <use href="#waterfront-buildings" />
+
+  <g data-water-art>
+    <rect x="0" y={BANK} width={W} height={H - BANK} fill="url(#water)" />
+    <g class="reflection" mask="url(#reflectmask)">
+      <g filter="url(#waterwobble)">
+        <g transform={`translate(0 ${BANK}) scale(1 -0.86) translate(0 ${-BANK})`}>
+          <use href="#highway-bridge" />
+          <use href="#waterfront-buildings" />
+        </g>
       </g>
     </g>
+    <path class="ripples" d={ripples.join(' ')} stroke="#0f1428" stroke-width="1.2" fill="none" />
   </g>
-  <path class="ripples" d={ripples.join(' ')} stroke="#0f1428" stroke-width="1.2" fill="none" />
+  <foreignObject x="0" y={BANK} width={W} height={H - BANK}>
+    <canvas class="water-simulation" data-water-simulation width={W} height={H - BANK}></canvas>
+  </foreignObject>
   <rect x="0" y={BANK - 0.5} width={W} height="1" fill="#141a30" />
+
+  {showShips && <>
+  <defs>
+    <g id="river-ferry">
+      <!-- The far rail and the roof sit farther up the river than the near rail. -->
+      <path d="M-39-7l6-6 50-1q13 0 24 7L23-1l-55 1Z" fill="#59616a" />
+      <path d="M-39-7l9 3 53-1 18-2q-6 7-17 9l-54-1q-6-1-9-8" fill="#222c3d" />
+      <path d="M-38-7q29 5 65 1l12-1" fill="none" stroke="#ac997c" stroke-width="1.2" />
+      <path d="M-30-9v-9l39-1 8 4 1 8Z" fill="#384455" />
+      <path d="M-30-18l6-5 32-1 9 5-8 3Z" fill="#77808a" />
+      <path d="M9-16l8-3 6 7-6 5Z" fill="#465568" />
+      <path d="M-26-14l32-1" stroke="#e2bd87" stroke-width="3" stroke-dasharray="4 1.9" />
+      <path d="M11-15l5-2 3 4-6 2Z" fill="#baad90" />
+      <path d="M-17-21l-1-7 6-1 2 7Z" fill="#3c3d4b" />
+      <path d="M-18-27l6-1" stroke="#a88472" stroke-width="2" />
+      <path d="M0-22v-7" stroke="#68717d" />
+      <circle cx="0" cy="-29" r="0.9" fill="#f5cc8e" />
+    </g>
+    <g id="river-freighter">
+      <path d="M-65-10q10-9 24-10l88 2 12 8-8 6-98 2Z" fill="#565363" />
+      <path d="M-65-10q10 4 20 4l98-2 6-2-5 10-12 3-86-1q-15-1-21-12Z" fill="#2c303f" />
+      <path d="M-59-5q7 4 16 4l97-2-6 4-8 2-84-1Z" fill="#553e45" />
+      <path d="M-64-10q8 5 20 4l96-2" fill="none" stroke="#938473" stroke-width="1" />
+      {[-38, -17, 4].map((x, i) => (
+        <g transform={`translate(${x} -10)`}>
+          <path d="M0 0v-9h16V0Z" fill={['#654a49', '#3c4f5b', '#584951'][i]} />
+          <path d="M0-9l5-4h16l-5 4Z" fill={['#846967', '#5c6c75', '#75616a'][i]} />
+          <path d="M16 0v-9l5-4v9Z" fill="#31333f" />
+          <path d="M3-8v7m3-7v7m3-7v7m3-7v7" stroke="#b6a69d" opacity=".22" />
+        </g>
+      ))}
+      <path d="M28-10v-17l16 1v16Z" fill="#535768" />
+      <path d="M44-10v-16l6-4v16Z" fill="#363c49" />
+      <path d="M26-27l7-5 18 1-7 6Z" fill="#858492" />
+      <path d="M29-23h13" stroke="#e2bf91" stroke-width="2.4" stroke-dasharray="3 1.5" />
+      <path d="M37-30v-8l4-1 1 8Z" fill="#55505c" />
+      <path d="M37-38l4-1" stroke="#b48a77" stroke-width="2" />
+      <path d="M-49-14v-10m-3 4h6" stroke="#747382" />
+      <circle cx="-51" cy="-13" r="1" fill="#d99780" />
+    </g>
+    <pattern id="ship-reflection-bands" width="17" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 .5h17m-13 1.8h9" stroke="white" stroke-width="1.1" />
+    </pattern>
+    <mask id="ship-reflection" maskUnits="userSpaceOnUse" x="-70" y="0" width="140" height="24">
+      <rect x="-70" y="0" width="140" height="24" fill="url(#ship-reflection-bands)" />
+    </mask>
+  </defs>
+  <g class="ferry" data-bow="39" data-length="78">
+    <g mask="url(#ship-reflection)" opacity=".48">
+      <use href="#river-ferry" transform="translate(0 2) scale(1 -.45)" />
+    </g>
+    <use href="#river-ferry" />
+  </g>
+  <g class="freighter" data-bow="-62" data-length="120">
+    <g mask="url(#ship-reflection)" opacity=".42">
+      <use href="#river-freighter" transform="translate(0 3) scale(1 -.47)" />
+    </g>
+    <use href="#river-freighter" />
+  </g>
+  </>}
 </svg>
+
+<script>
+  import { enableWaterRipples } from '../scripts/water-ripples';
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-water-simulation]');
+  const water = canvas?.closest('svg')?.querySelector<SVGGElement>('[data-water-art]');
+  if (canvas && water) enableWaterRipples(canvas, water);
+</script>
 
 <style>
   .horizon {
     display: block; width: 100%; height: auto; aspect-ratio: 1600 / 300;
     margin-top: clamp(-120px, -9vw, -40px); pointer-events: none;
+  }
+  .water-simulation { display: block; width: 100%; height: 100%; }
+  .ferry { transform: translate(370px, 218px) scale(0.82); }
+  .freighter { transform: translate(1040px, 259px); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ferry { animation: ferry-crossing 158s linear -39s infinite; }
+    .freighter { animation: freight-crossing 224s linear -84s infinite; }
+  }
+  @keyframes ferry-crossing {
+    from { transform: translate(-80px, 218px) scale(0.82); }
+    to { transform: translate(1680px, 214px) scale(0.82); }
+  }
+  @keyframes freight-crossing {
+    from { transform: translate(1690px, 258px); }
+    to { transform: translate(-100px, 263px); }
   }
   .beacon { animation: beacon 2.4s ease-in-out infinite; }
   .windows rect:nth-child(7n) { animation: flicker 6s linear infinite; }
@@ -105,5 +236,8 @@ for (let i = 0; i < 70; i++) {
   @keyframes beacon { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
   @keyframes flicker { 0%, 92%, 100% { opacity: 0.9; } 94% { opacity: 0.2; } 96% { opacity: 0.8; } }
   @keyframes ripple { from { transform: translateX(0); opacity: 0.8; } to { transform: translateX(14px); opacity: 0.4; } }
-  @media (prefers-reduced-motion: reduce) { .beacon, .windows rect, .ripples { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .beacon, .windows rect, .ripples { animation: none; }
+    .bridge-traffic { display: none; }
+  }
 </style>

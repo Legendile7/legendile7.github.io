@@ -7,7 +7,7 @@ const latest = (await getCollection('blog', ({ data }) => !data.draft)).sort((a,
 <Base title="Divesh Gupta" homepage>
   <section class="hero">
     <h1>Divesh Gupta</h1>
-    <p class="summary">I do security research, build tools, and make games.</p>
+    <p class="summary">I study computer science at UGA, make games, and do security research.</p>
     <a class="text-link" href="/work/">See my work <Icon name="arrow" size={18} /></a>
     {latest && <p class="latest">Latest: <a href={`/blog/${latest.id}/`}>{latest.data.title}</a></p>}
   </section>
