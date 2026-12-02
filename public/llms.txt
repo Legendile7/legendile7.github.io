@@ -19,6 +19,10 @@ Divesh Gupta does security research, builds tools, and makes games.
 - The Hack Pack, Founder and President (2024 to now). UGA's applied cybersecurity club, 400+ lifetime members.
 - UGA Game Builders Club, Web Dev Officer (2024 to now). Previously consulting officer and programming officer.
 
+## Education
+
+- B.S. in Computer Science, University of Georgia, Athens, GA. Expected August 2027.
+
 ## Projects
 
 ### Security
