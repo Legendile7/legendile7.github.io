@@ -8,7 +8,8 @@ Divesh Gupta does security research, builds tools, and makes games.
 
 - [Home](https://diveshgupta.com/): Introduction.
 - [About](https://diveshgupta.com/about/): Who he is and what he works on.
-- [Work](https://diveshgupta.com/work/): Experience, security research, competitions, hackathons, machine learning, talks, games, and certifications.
+- [Work](https://diveshgupta.com/work/): Experience, projects, competitions, talks, and certifications.
+- [Blog](https://diveshgupta.com/blog/): Notes on security research, tools, and games.
 - [Resume](https://diveshgupta.com/resume/): Resume as PDF.
 
 ## Experience
@@ -16,15 +17,40 @@ Divesh Gupta does security research, builds tools, and makes games.
 - Incoming Undergraduate Research Assistant, [Noelo Lab](https://noelo.org/), University of Georgia (Jan 2027).
 - VaultPoint Systems, Cofounder (2026 to now). Products: Zetadeck, RiskGuard. https://vaultpoint.systems
 - Research & Development Lead, CyberArch, University of Georgia, Carl Vinson Institute of Government (Dec 2024 to Nov 2026).
-- The Hack Pack, Founding President (2024 to now). UGA's applied cybersecurity club, 300 members. https://thehackpack.org
+- The Hack Pack, Founder and President (2024 to now). UGA's applied cybersecurity club, 300 members. https://thehackpack.org
 - UGA Game Builders Club, Web Dev Officer (2024 to now). Built the club site. https://gamebuildersclub.com
 
-## Security research
+## Projects
+
+### Security
 
 - Firmware Vulnerability Research (2026): three candidate vulnerabilities, one validated on physical router hardware and documented for coordinated disclosure.
 - Alpha (2026): autonomous CTF solving framework. 2nd in North America, CSAW CTF Qualifiers 2026.
-- ESP32 Gateway Security Research (2026): hardware-first LLM assessment of embedded devices using live ESP32 display and I2C telemetry. North American finalist in the CSAW Embedded Security Challenge.
+- ESP32 Gateway Security Research (2026): hardware-first LLM assessment of embedded devices using live ESP32 display and I2C telemetry. North American finalist in the CSAW Embedded Security Challenge. [Research write-up](https://diveshgupta.com/blog/observation-driven-llm-assessment-of-embedded-systems/).
 - cycog (Nov 2026 to now): specialized security models and a benchmark harness that compares them with heuristics and frontier models.
+
+### Hackathons
+
+- StockSense (2026), inventory analysis for small businesses. https://devpost.com/software/stock-sense-mrakvp
+- Star Tank (2025), a financial literacy game. https://devpost.com/software/financial-analysis-game
+- Super Aid (2024), an emergency volunteer app. https://github.com/Legendile7/Super-Aid
+
+### Machine Learning
+
+- Video Relighting with Latent Bridge Matching (2026), subject relighting with single-step LBM and optical flow.
+
+### Games
+
+- Poima Engine, an agent-native 3D game engine. https://poimaengine.com
+- Overshock Studios, games on itch.io. https://overshock-studios.itch.io/
+- Renasca Studios, Minecraft mods. https://www.curseforge.com/members/renascastudios/projects
+
+### Web & Products
+
+- The Hack Pack Training Platform, practice challenges and competition hosting. https://thehackpack.org
+- UGA Game Builders Club Website, games and club membership. https://gamebuildersclub.com
+- Zetadeck, a workspace that brings work and money together. https://zetadeck.com
+- RiskGuard, security compliance for pre-seed startups. https://vaultpoint.systems/products/riskguard
 
 ## Competitions
 
@@ -38,12 +64,6 @@ Divesh Gupta does security research, builds tools, and makes games.
 
 - International Town and Gown Association 2026: "Signals and Safeguards."
 - Engaged Scholarship Consortium 2025: "Bridging Learning and Community Impact."
-
-## Games
-
-- Poima Engine: agent-native 3D game engine. https://poimaengine.com
-- Overshock Studios: games on itch.io. https://overshock-studios.itch.io/
-- Renasca Studios: Minecraft mods. https://www.curseforge.com/members/renascastudios/projects
 
 ## Certifications
 
