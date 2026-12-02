@@ -6,7 +6,6 @@ category: Games
 tags:
   - LLMs
   - Game Engine
-  - Playtesting
 draft: false
 lead: What if the agent building a game could play it, too?
 cover: ../../assets/poima-winter-village.webp
