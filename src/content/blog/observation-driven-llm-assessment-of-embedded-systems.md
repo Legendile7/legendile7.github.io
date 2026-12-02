@@ -19,7 +19,7 @@ My team and I looked at that question on an ESP32 smart-home gateway for the CSA
 
 ## What we measured
 
-At the event, our team solved six challenges on physical hardware and one in emulation.
+Before the finals, our team solved six challenges on physical hardware and one in emulation. We presented that work at the CSAW Embedded Security Challenge finals.
 
 In a separate experiment, we tested four configurations across 24 runs on two challenges. We varied the extra observation channels and evidence logging independently, while keeping the model and its basic tools the same.
 
