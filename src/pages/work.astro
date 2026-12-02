@@ -35,18 +35,17 @@ const sections: WorkSection[] = [
       },
       {
         name: 'VaultPoint Systems, Cofounder', when: '2026 to now',
-        desc: 'Cofounded through UGA’s Franklin CREATE program. I lead product and engineering. Our products include <a href="#zetadeck">Zetadeck</a> and <a href="#riskguard">RiskGuard</a>. <a href="https://vaultpoint.systems" target="_blank" rel="noopener">vaultpoint.systems</a>', html: true,
+        desc: 'Cofounded through UGA’s Franklin CREATE program. I lead product and engineering. <a href="https://vaultpoint.systems" target="_blank" rel="noopener">vaultpoint.systems</a>', html: true,
       },
       {
         id: 'uga-cyberarch-r-d-lead',
         name: 'University of Georgia, Carl Vinson Institute of Government',
         role: 'Research & Development Lead, CyberArch',
         when: 'Dec 2024 to Nov 2026',
-        desc: 'I led the nine-person R&amp;D team at CyberArch, a clinic that offered free security reviews to Georgia governments, schools, and small businesses. I <a href="#talks">presented the clinic model</a> at conferences and attended the 2026 EDUCAUSE Annual Conference as a Professional Pipeline Scholar.',
-        html: true,
+        desc: 'I led the nine-person R&D team at CyberArch, a clinic that offered free security reviews to Georgia governments, schools, and small businesses. I attended the 2026 EDUCAUSE Annual Conference as a Professional Pipeline Scholar.',
       },
-      { id: 'the-hack-pack-founding-president', name: 'The Hack Pack, Founder and President', when: '2024 to now', desc: 'Founded UGA’s applied cybersecurity club: 300 members, national placements, and a <a href="#the-hack-pack-training-platform">training platform I built</a>. Team record on <a href="https://ctftime.org/team/315917" target="_blank" rel="noopener">CTFtime</a>.', html: true },
-      { name: 'UGA Game Builders Club, Web Dev Officer', when: '2024 to now', desc: 'Consulting officer, then programming officer, now web. I built the <a href="#uga-game-builders-club-website">club website</a>.', html: true },
+      { id: 'the-hack-pack-founding-president', name: 'The Hack Pack, Founder and President', when: '2024 to now', desc: 'I founded UGA’s applied cybersecurity club. We’ve grown to 300 members. Team record on <a href="https://ctftime.org/team/315917" target="_blank" rel="noopener">CTFtime</a>.', html: true },
+      { name: 'UGA Game Builders Club, Web Dev Officer', when: '2024 to now', desc: 'I previously served as consulting officer and programming officer.' },
     ],
   },
   {
@@ -56,12 +55,11 @@ const sections: WorkSection[] = [
         name: 'Security',
         items: [
           { id: 'firmware-zero-day-pipeline', name: 'Firmware Vulnerability Research', when: '2026', desc: 'My router firmware research surfaced three candidate vulnerabilities. I validated one on physical router hardware and documented it for coordinated disclosure.' },
-          { name: 'Alpha', when: '2026', desc: 'Autonomous CTF solver. One AI controller per challenge, sandboxed in Docker and limited to policy-approved commands. <a href="#csaw-ctf-qualifiers">2nd in North America</a> at the 2026 CSAW CTF Qualifiers.', html: true },
+          { name: 'Alpha', when: '2026', desc: 'Autonomous CTF solver. One AI controller per challenge, sandboxed in Docker and limited to policy-approved commands.' },
           {
             name: 'ESP32 Gateway Security Research',
             when: '2026',
-            desc: 'I coauthored a hardware-first study on LLM assessment of embedded devices using live ESP32 display and I2C telemetry. Our team was a North American finalist in the <a href="#csaw-embedded-security-challenge">CSAW Embedded Security Challenge</a>.',
-            html: true,
+            desc: 'I coauthored a hardware-first study on LLM assessment of embedded devices using live ESP32 display and I2C telemetry.',
             writeUp: esp32Post && `/blog/${esp32Post.id}/`,
           },
           { name: 'cycog', when: 'Nov 2026 to now', desc: 'I work on specialized security models and a benchmark harness that compares them with heuristics and frontier models.' },
@@ -103,10 +101,10 @@ const sections: WorkSection[] = [
   {
     name: 'Competitions',
     items: [
-      { name: 'CSAW CTF Qualifiers', when: '2026', desc: '2nd in North America, with <a href="#alpha">Alpha</a> solving autonomously.', html: true },
+      { name: 'CSAW CTF Qualifiers', when: '2026', desc: '2nd in North America.' },
       { name: 'NCAE CyberGames', when: '2025', desc: '2nd place, Southeast regionals.' },
       { name: 'Crimson Defense CTF', when: '2025', desc: '4th place.' },
-      { name: 'CSAW Embedded Security Challenge', when: '2026', desc: 'Our team was a North American finalist for our <a href="#esp32-gateway-security-research">ESP32 research</a>.', html: true },
+      { name: 'CSAW Embedded Security Challenge', when: '2026', desc: 'We were North American finalists.' },
       { name: 'National Cyber League', when: '2021 to 2026', desc: 'Nine seasons. 100th percentile individual in Spring 2025, 99th team in Spring 2025 and 2026.' },
     ],
   },
@@ -134,14 +132,7 @@ const sections: WorkSection[] = [
   <p class="lead page-intro">Things I've built, researched, and brought people together for.</p>
   <div class="work-layout">
     <nav class="index" aria-label="Sections">
-      {sections.map((section) => 'subgroups' in section ? (
-        <div class="index-group">
-          <a href={`#${slug(section.name)}`}>{section.name}</a>
-          <div class="index-children">
-            {section.subgroups.map((group) => <a href={`#${slug(group.name)}`}>{group.name}</a>)}
-          </div>
-        </div>
-      ) : <a href={`#${slug(section.name)}`}>{section.name}</a>)}
+      {sections.map((section) => <a href={`#${slug(section.name)}`}>{section.name}</a>)}
     </nav>
     <div>
       {sections.map((section) => {
@@ -197,8 +188,6 @@ const sections: WorkSection[] = [
   .index a { color: var(--ink-3); font-size: 0.95rem; }
   .index a:hover { color: var(--ink); text-decoration: none; }
   .index a[aria-current='true'] { color: var(--accent); }
-  .index-group, .index-children { display: flex; flex-direction: column; gap: 8px; }
-  .index-children { margin-left: 1px; padding-left: 12px; border-left: 1px solid var(--rule); }
   .work-group, .project-group, .list li { scroll-margin-top: 32px; }
   .work-group h2 { margin-bottom: 1.25rem; }
   .project-group + .project-group { margin-top: 2.5rem; }
@@ -214,7 +203,6 @@ const sections: WorkSection[] = [
   @media (max-width: 760px) {
     .work-layout { grid-template-columns: 1fr; gap: 0; }
     .index { position: static; flex-direction: row; flex-wrap: wrap; gap: 0 16px; margin-top: 1.25rem; padding-top: 0; }
-    .index-group, .index-children { display: contents; }
     .index a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); }
     .index a[aria-current='true'] { color: var(--accent); text-decoration: underline; }
     .work-group:first-child { margin-top: 1.75rem; }

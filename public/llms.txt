@@ -15,18 +15,18 @@ Divesh Gupta does security research, builds tools, and makes games.
 ## Experience
 
 - Incoming Undergraduate Research Assistant, [Noelo Lab](https://noelo.org/), University of Georgia (Jan 2027).
-- VaultPoint Systems, Cofounder (2026 to now). Products: Zetadeck, RiskGuard. https://vaultpoint.systems
+- VaultPoint Systems, Cofounder (2026 to now). https://vaultpoint.systems
 - Research & Development Lead, CyberArch, University of Georgia, Carl Vinson Institute of Government (Dec 2024 to Nov 2026).
-- The Hack Pack, Founder and President (2024 to now). UGA's applied cybersecurity club, 300 members. https://thehackpack.org
-- UGA Game Builders Club, Web Dev Officer (2024 to now). Built the club site. https://gamebuildersclub.com
+- The Hack Pack, Founder and President (2024 to now). UGA's applied cybersecurity club, 300 members.
+- UGA Game Builders Club, Web Dev Officer (2024 to now). Previously consulting officer and programming officer.
 
 ## Projects
 
 ### Security
 
 - Firmware Vulnerability Research (2026): three candidate vulnerabilities, one validated on physical router hardware and documented for coordinated disclosure.
-- Alpha (2026): autonomous CTF solving framework. 2nd in North America, CSAW CTF Qualifiers 2026.
-- ESP32 Gateway Security Research (2026): hardware-first LLM assessment of embedded devices using live ESP32 display and I2C telemetry. North American finalist in the CSAW Embedded Security Challenge. [Research write-up](https://diveshgupta.com/blog/observation-driven-llm-assessment-of-embedded-systems/).
+- Alpha (2026), an autonomous CTF solving framework.
+- ESP32 Gateway Security Research (2026), a hardware-first study of LLM assessment using live ESP32 display and I2C telemetry. [Research write-up](https://diveshgupta.com/blog/observation-driven-llm-assessment-of-embedded-systems/).
 - cycog (Nov 2026 to now): specialized security models and a benchmark harness that compares them with heuristics and frontier models.
 
 ### Hackathons
