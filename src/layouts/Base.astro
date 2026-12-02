@@ -17,14 +17,13 @@ const person = {
   name: 'Divesh Gupta',
   url: Astro.site?.href,
   image: ogImage,
-  email: 'mailto:Divesh.Gupta@uga.edu',
+  email: 'mailto:diveshg9@gmail.com',
   jobTitle: 'Security Researcher',
   description,
   affiliation: [
     { '@type': 'CollegeOrUniversity', name: 'University of Georgia' },
     { '@type': 'Organization', name: 'VaultPoint Systems', url: 'https://vaultpoint.systems' },
     { '@type': 'Organization', name: 'The Hack Pack', url: 'https://thehackpack.org' },
-    { '@type': 'Organization', name: 'UGA CyberArch' },
   ],
   address: { '@type': 'PostalAddress', addressLocality: 'Athens', addressRegion: 'GA', addressCountry: 'US' },
   knowsAbout: ['Cybersecurity', 'Vulnerability research', 'Firmware analysis', 'Capture the Flag', 'Game development', 'Agentic AI'],
@@ -99,7 +98,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
     <Horizon />
     <footer class="bottom">
-      <a class="footer-email" href="mailto:Divesh.Gupta@uga.edu">Divesh.Gupta@uga.edu</a>
+      <a class="footer-email" href="mailto:diveshg9@gmail.com">diveshg9@gmail.com</a>
       <a href="https://github.com/Legendile7" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/divesh2027/" target="_blank" rel="noopener">LinkedIn</a>
     </footer>

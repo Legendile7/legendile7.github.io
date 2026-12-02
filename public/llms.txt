@@ -14,20 +14,22 @@ Divesh Gupta does security research, builds tools, and makes games.
 ## Experience
 
 - VaultPoint Systems, Cofounder (2026 to now). Products: Zetadeck, RiskGuard. https://vaultpoint.systems
-- UGA CyberArch, R&D Lead (2025 to now). Cybersecurity clinic at the Carl Vinson Institute of Government.
+- Incoming Undergraduate Research Assistant, [Noelo Lab](https://noelo.org/), University of Georgia (Jan 2027).
+- Research & Development Lead, CyberArch, University of Georgia, Carl Vinson Institute of Government (Dec 2024 to Nov 2026).
 - The Hack Pack, Founding President (2024 to now). UGA's applied cybersecurity club, 300 members. https://thehackpack.org
 - UGA Game Builders Club, Web Dev Officer (2024 to now). Built the club site. https://gamebuildersclub.com
 
 ## Security research
 
-- Firmware Zero-Day Pipeline (2026): automated vulnerability research for router firmware under QEMU. Three zero-days, one in coordinated disclosure.
-- Alpha (2026): autonomous CTF solving framework. 2nd in US/Canada, CSAW CTF Qualifiers 2026.
-- ESP32 Gateway Security Research (2026): co-authored paper, CSAW Embedded Security Challenge finalist.
+- Firmware Vulnerability Research (2026): three candidate vulnerabilities, one validated on physical router hardware and documented for coordinated disclosure.
+- Alpha (2026): autonomous CTF solving framework. 2nd in North America, CSAW CTF Qualifiers 2026.
+- ESP32 Gateway Security Research (2026): hardware-first LLM assessment of embedded devices using live ESP32 display and I2C telemetry. North American finalist in the CSAW Embedded Security Challenge.
+- cycog (Nov 2026 to now): specialized security models and a benchmark harness that compares them with heuristics and frontier models.
 
 ## Competitions
 
-- CSAW CTF Qualifiers 2026: 5th overall, 2nd US/Canada.
-- CSAW Embedded Security Challenge 2026: national finalist.
+- CSAW CTF Qualifiers 2026: 2nd in North America.
+- CSAW Embedded Security Challenge 2026: North American finalist.
 - NCAE CyberGames 2025: 2nd place, Southeast regionals.
 - Crimson Defense CTF 2025: 4th place.
 - National Cyber League 2021 to 2026: 100th percentile individual, Spring 2025.
@@ -49,6 +51,6 @@ GIAC GSEC, CompTIA Security+, GIAC GFACT, Google Cybersecurity Certificate, Unit
 
 ## Contact
 
-- Email: Divesh.Gupta@uga.edu
+- Email: diveshg9@gmail.com
 - GitHub: https://github.com/Legendile7
 - LinkedIn: https://www.linkedin.com/in/divesh2027/
