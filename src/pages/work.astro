@@ -22,19 +22,19 @@ const groups: { name: string; items: WorkItem[] }[] = [
     name: 'Experience',
     items: [
       {
+        id: 'incoming-undergraduate-research-assistant-noelo-lab-university-of-georgia',
+        name: 'Incoming Undergraduate Research Assistant, <a href="https://noelo.org/" target="_blank" rel="noopener">Noelo Lab</a>, University of Georgia',
+        nameHtml: true,
+        when: 'Jan 2027',
+        desc: '',
+      },
+      {
         name: 'VaultPoint Systems, Cofounder', when: '2026 to now',
         desc: 'Cofounded through UGA’s Franklin CREATE program. I lead product and engineering. <a href="https://vaultpoint.systems" target="_blank" rel="noopener">vaultpoint.systems</a>', html: true,
         projects: [
           { name: 'Zetadeck', href: 'https://zetadeck.com', desc: 'A workspace that brings work and money together, with an MCP server for AI assistants. Live now.' },
           { name: 'RiskGuard', href: 'https://vaultpoint.systems/products/riskguard', desc: 'Security compliance for pre-seed startups, starting with a free SOC 2 gap-analysis scanner. In design.' },
         ],
-      },
-      {
-        id: 'incoming-undergraduate-research-assistant-noelo-lab-university-of-georgia',
-        name: 'Incoming Undergraduate Research Assistant, <a href="https://noelo.org/" target="_blank" rel="noopener">Noelo Lab</a>, University of Georgia',
-        nameHtml: true,
-        when: 'Jan 2027',
-        desc: '',
       },
       {
         id: 'uga-cyberarch-r-d-lead',
@@ -183,7 +183,9 @@ const groups: { name: string; items: WorkItem[] }[] = [
   .project-name { color: var(--ink); }
   @media (max-width: 760px) {
     .work-layout { grid-template-columns: 1fr; gap: 0; }
-    .index { position: static; flex-direction: row; flex-wrap: wrap; gap: 8px 20px; margin-top: 2rem; padding-top: 0; }
-    .index a[aria-current='true'] { color: var(--ink-3); }
+    .index { position: static; flex-direction: row; flex-wrap: wrap; gap: 0 16px; margin-top: 1.25rem; padding-top: 0; }
+    .index a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); }
+    .index a[aria-current='true'] { color: var(--accent); text-decoration: underline; }
+    .work-group:first-child { margin-top: 1.75rem; }
   }
 </style>

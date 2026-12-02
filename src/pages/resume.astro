@@ -1,14 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import preview from '../assets/resume-preview.webp';
+
+const pdf = '/Divesh_Gupta_Resume.pdf';
 ---
 <Base title="Resume of Divesh Gupta" description="Resume of Divesh Gupta, security researcher and computer science student at the University of Georgia, class of 2027. Download as PDF.">
   <h1 data-decode>Resume</h1>
-  <div class="meta"><a class="text-link" href="/Divesh_Gupta_Resume.pdf" download><Icon name="download" size={18} /> Download the PDF</a><a href="/Divesh_Gupta_Resume.pdf" target="_blank" rel="noopener">Open in a new tab</a></div>
-  <iframe class="pdf" src="/Divesh_Gupta_Resume.pdf#view=FitH" title="Divesh Gupta resume"></iframe>
+  <div class="meta">
+    <a class="text-link pdf-open" href={pdf} target="_blank" rel="noopener">Open PDF</a>
+    <a class="text-link" href={pdf} download><Icon name="download" size={18} /> Download the PDF</a>
+  </div>
+  <iframe class="pdf" src={`${pdf}#view=FitH`} title="Divesh Gupta resume" loading="lazy"></iframe>
+  <a class="pdf-preview" href={pdf} target="_blank" rel="noopener" aria-label="Open full-size résumé PDF in a new tab">
+    <img src={preview.src} width={preview.width} height={preview.height} alt="" loading="lazy" decoding="async" />
+  </a>
 </Base>
 
 <style>
-  .meta { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 1.25rem 0 2rem; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin: 1.25rem 0 2rem; }
   .pdf { display: block; width: 100%; height: 80vh; border: 1px solid var(--rule-2); background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .pdf-preview { display: none; }
+  @media (max-width: 760px) {
+    .meta { gap: 12px 20px; margin-bottom: 1.25rem; }
+    .pdf-open { min-height: 44px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 4px; font-weight: 600; }
+    .pdf { display: none; }
+    .pdf-preview { display: block; border: 1px solid var(--rule-2); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+    .pdf-preview img { display: block; width: 100%; height: auto; }
+  }
 </style>

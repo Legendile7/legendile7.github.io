@@ -13,8 +13,8 @@ Divesh Gupta does security research, builds tools, and makes games.
 
 ## Experience
 
-- VaultPoint Systems, Cofounder (2026 to now). Products: Zetadeck, RiskGuard. https://vaultpoint.systems
 - Incoming Undergraduate Research Assistant, [Noelo Lab](https://noelo.org/), University of Georgia (Jan 2027).
+- VaultPoint Systems, Cofounder (2026 to now). Products: Zetadeck, RiskGuard. https://vaultpoint.systems
 - Research & Development Lead, CyberArch, University of Georgia, Carl Vinson Institute of Government (Dec 2024 to Nov 2026).
 - The Hack Pack, Founding President (2024 to now). UGA's applied cybersecurity club, 300 members. https://thehackpack.org
 - UGA Game Builders Club, Web Dev Officer (2024 to now). Built the club site. https://gamebuildersclub.com

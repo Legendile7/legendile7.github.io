@@ -16,6 +16,6 @@ Astro site deployed to GitHub Pages.
 
 ## Editing
 - Pages: src/pages/*.astro. Work entries are the `groups` array in work.astro.
-- Resume: replace public/Divesh_Gupta_Resume.pdf.
+- To update the résumé, replace `public/Divesh_Gupta_Resume.pdf` and export its first page at 2× as `src/assets/resume-preview.webp` for the mobile preview.
 - Styles, nav, footer, and the heading decode effect: src/layouts/Base.astro.
 - Landing sphere: the script at the bottom of src/pages/index.astro.
