@@ -231,7 +231,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   main { flex: 1; padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 120px); }
   .home-main { padding-top: 0; padding-bottom: 0; }
 
-  .bottom { color: var(--ink-2); align-items: center; justify-content: flex-end; gap: 4px; padding-block: 12px; }
+  .bottom { display: grid; grid-auto-flow: column; grid-auto-columns: 44px; justify-content: end; gap: 4px; padding-block: 12px; }
   body > .bottom { width: 100%; padding-inline: max(var(--gutter), calc((100% - 1120px) / 2)); background: #03040a; margin-top: -1px; border-top: 0; }
   .bottom a { color: var(--ink-2); }
   .bottom a:hover { color: var(--ink); }
